@@ -442,3 +442,29 @@ children share one left edge. */
 @media (max-width: 900px) {
   .article-body h2 { font-size: 25px; }
 }
+
+/* ---------- Time-limited promos (event banners, callouts) ---------- */
+/* Anything carrying data-promo-ends stays hidden until assets/promo-expiry.js
+   confirms the end time has not passed. With scripts off or a stale cached
+   page, the promo simply does not show, so an expired event never appears. */
+[data-promo-ends]:not(.promo-live) { display: none !important; }
+.event-banner { display: block; background: var(--navy); color: #fff; text-align: center; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; padding: 14px 20px; transition: background .18s; }
+.event-banner strong { color: var(--orange); font-weight: 700; }
+.event-banner .arrow { color: var(--orange); margin-left: 6px; }
+.event-banner:hover { background: var(--navy-deep); }
+.event-banner:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.promo-card { display: grid; grid-template-columns: 88px 1fr; gap: 26px; align-items: start; background: var(--cream); border-left: 4px solid var(--orange); padding: 32px 34px; margin: 48px 0 8px; }
+.promo-card img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.promo-card .eyebrow { display: block; margin-bottom: 10px; color: var(--grey); }
+.article-body .promo-card h3 { margin: 0 0 12px; font-size: 24px; }
+.article-body .promo-card p { margin-bottom: 14px; font-size: 16px; color: var(--ink); }
+.article-body .promo-card p.promo-fine { font-size: 14.5px; color: var(--grey); margin-bottom: 22px; }
+.promo-line { margin-top: 16px; font-size: 15px; color: var(--grey); }
+.promo-line a { color: var(--navy); font-weight: 700; border-bottom: 1px solid var(--orange); }
+.foot-tm { flex-basis: 100%; font-size: 12px; }
+@media (max-width: 900px) {
+  .event-banner { font-size: 13.5px; padding: 12px 16px; }
+  .promo-card { grid-template-columns: 1fr; gap: 16px; padding: 28px 24px; }
+  .promo-card img { width: 72px; height: 72px; }
+}
+@media (max-width: 600px) { .event-banner .eb-more { display: none; } }
